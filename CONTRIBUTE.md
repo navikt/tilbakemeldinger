@@ -40,10 +40,16 @@ Kjør testene (client, shared og serveren i prosess):
 pnpm test
 ```
 
-Bygg lokalt med testverdier for miljøvariablene:
+Bygg lokalt med en testverdi for `CDN_BASE`:
 
 ```
 pnpm run build:local
+```
+
+Kjør bygget uten `node_modules`, slik imaget gjør, og sjekk sidene, API-et og probene (CI kjører den etter bygget):
+
+```
+pnpm run test:dist
 ```
 
 ## Lint og formatering
