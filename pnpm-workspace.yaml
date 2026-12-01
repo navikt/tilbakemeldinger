@@ -2,10 +2,21 @@ packages: []
 overrides:
   shell-quote: '>=1.8.5'
   postcss: '>=8.5.18'
+  # @hono/vite-dev-server still asks for @hono/node-server ^1 and minimatch ^9, but the fixes for GHSA-rmxm-3fg6-px4f
+  # and GHSA-g3hv-75wg-m249 are only in their next majors. The APIs it uses are unchanged there. Remove when it asks for them
+  '@hono/vite-dev-server>@hono/node-server': '^2.1.3'
+  '@hono/vite-dev-server>minimatch': '^11.0.1'
   # GitHub Packages leaves peerDependenciesMeta out of its metadata, so pnpm sees this optional peer as
   # required and installs Astro. The package has no runtime import of it: https://github.com/orgs/community/discussions/51104
   '@navikt/browserslist-config-public>astro:peer': '-'
   '@navikt/client-ip>astro:peer': '-'
+  # The same goes for @nais/apm's peers for @nais/apm/react, which we don't use
+  '@nais/apm>@grafana/faro-react:peer': '-'
+  '@nais/apm>react-router:peer': '-'
+  '@nais/apm>react-router-dom:peer': '-'
+  # pnpm installs hono-rate-limiter's optional peer unstorage, which it never imports (UnstorageStore takes any
+  # storage object). It only adds packages, and their vulnerabilities, to the image's SBOM
+  'hono-rate-limiter>unstorage:peer': '-'
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
