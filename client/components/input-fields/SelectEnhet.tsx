@@ -4,7 +4,8 @@ import { useIntl } from 'react-intl';
 import { captureException } from '#client/utils/apm.ts';
 import { fetchEnheter } from '#client/clients/apiClient.ts';
 import { errorContext } from '#client/types/errors.ts';
-import { Button, ErrorMessage, InlineMessage, Loader, UNSAFE_Combobox as Combobox } from '@navikt/ds-react';
+import { Button, ErrorMessage, InlineMessage, Loader } from '@navikt/ds-react';
+import { ComboboxSingle } from '@navikt/ds-react/PREVIEW';
 import './SelectEnhet.scss';
 
 const cssPrefix = 'selectEnhet';
@@ -21,11 +22,12 @@ interface Props {
 	label: string;
 	submitted: boolean;
 	value?: Option;
-	ref?: Ref<HTMLInputElement>;
+	ref?: Ref<HTMLButtonElement>;
 }
 
 // The kinds of office that can get feedback
 const relevanteEnheter = new Set([
+	'LOKAL',
 	'ALS',
 	'ARK',
 	'FPY',
@@ -34,7 +36,6 @@ const relevanteEnheter = new Set([
 	'INTRO',
 	'KLAGE',
 	'KONTROLL',
-	'LOKAL',
 	'OKONOMI',
 	'TILTAK',
 	'YTA',
@@ -82,29 +83,42 @@ const SelectEnhet = (props: Props) => {
 		load();
 	};
 
-	const options = useMemo(
-		() =>
-			enheter.status === 'RESULT'
-				? enheter.data
-						.filter((e) => (e.enhetNr !== '0000' && relevanteEnheter.has(e.type)) || ekstraEnheter[e.enhetNr])
-						.map((e) => ({ value: e.enhetNr, label: ekstraEnheter[e.enhetNr] ?? e.navn }))
-						.sort((a, b) => a.label.localeCompare(b.label, 'nb'))
-				: [],
-		[enheter]
-	);
+	const { groups: optionGroups, optionsByValue: optionLookup } = useMemo(() => {
+		const optionsByValue = new Map<string, Option>();
+		const optionsByType = new Map<string, Option[]>([...relevanteEnheter, 'KONTAKT'].map((type) => [type, []]));
+
+		if (enheter.status === 'RESULT') {
+			for (const { enhetNr, navn, type } of enheter.data) {
+				const extraLabel = ekstraEnheter[enhetNr];
+				if (!extraLabel && (enhetNr === '0000' || !relevanteEnheter.has(type))) continue;
+
+				const option = { value: enhetNr, label: extraLabel ?? navn };
+				optionsByType.get(extraLabel ? 'KONTAKT' : type)?.push(option);
+				optionsByValue.set(enhetNr, option);
+			}
+		}
+
+		const groups = [...optionsByType]
+			.filter(([, options]) => options.length > 0)
+			.map(([id, options]) => ({
+				id,
+				label: intl.formatMessage({ id: `felter.navkontor.gruppe.${id}` }),
+				options: options.sort((a, b) => a.label.localeCompare(b.label, 'nb')),
+			}));
+
+		return { groups, optionsByValue };
+	}, [enheter, intl]);
 
 	let content: ReactNode;
 	if (enheter.status === 'RESULT') {
 		content = (
-			<Combobox
+			<ComboboxSingle
 				ref={ref}
 				label={intl.formatMessage({ id: label })}
 				description={intl.formatMessage({ id: 'felter.hvemroses.navkontor.skrivinn' })}
-				options={options}
-				selectedOptions={value ? [value] : []}
-				onToggleSelected={(option, isSelected) =>
-					onChange(isSelected ? options.find((o) => o.value === option) : undefined)
-				}
+				options={optionGroups}
+				value={value?.value ?? null}
+				onChange={(option) => onChange(option === null ? undefined : optionLookup.get(option))}
 				error={submitted ? error : undefined}
 			/>
 		);

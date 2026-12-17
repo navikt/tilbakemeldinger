@@ -17,7 +17,8 @@ test('a company must want contact, and gets the orgnr error back from the API', 
 	await user.type(screen.getByRole('textbox', { name: t('felter.dinrolle.bedrift') }), 'Daglig leder');
 	await user.type(screen.getByRole('textbox', { name: t('felter.orgnavn') }), 'Bedrift AS');
 	await user.type(screen.getByRole('textbox', { name: t('felter.orgnr') }), '123456789');
-	await user.type(await screen.findByRole('combobox'), 'berg');
+	await user.click(await screen.findByRole('combobox'));
+	await user.type(screen.getByRole('combobox', { name: 'Filtrer' }), 'berg');
 	await user.click(await screen.findByRole('option', { name: 'Nav Bergen' }));
 	await user.type(screen.getByRole('textbox', { name: t('felter.melding.tittel') }), 'Ble ikke hjulpet');
 	await user.click(screen.getByRole('radio', { name: t('tilbakemeldinger.serviceklage.form.onskersvar.nei') }));
