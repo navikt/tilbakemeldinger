@@ -19,13 +19,17 @@ test('sends ros to a Nav-kontor picked in the combobox, by name', async () => {
 	await user.click(await screen.findByRole('radio', { name: t('felter.hvemroses.navkontor') }));
 	await user.click(await screen.findByRole('combobox'));
 	const list = within(await screen.findByRole('listbox'));
-	const localOffices = within(list.getByRole('group', { name: 'Nav-kontor' }));
+	const localOffices = within(list.getByRole('group', { name: t('felter.navkontor.gruppe.LOKAL') }));
 	expect(localOffices.getAllByRole('option').map((option) => option.textContent)).toEqual(['Nav Bergen', 'Nav Oslo']);
 	expect(
-		within(list.getByRole('group', { name: 'Fylkeskontor' })).getByRole('option', { name: 'Nav fylkeskontor' })
+		within(list.getByRole('group', { name: t('felter.navkontor.gruppe.FYLKE') })).getByRole('option', {
+			name: 'Nav fylkeskontor',
+		})
 	).toBeInTheDocument();
 	expect(
-		within(list.getByRole('group', { name: 'Kontaktsenter' })).getByRole('option', { name: 'Nav kontaktsenter' })
+		within(list.getByRole('group', { name: t('felter.navkontor.gruppe.KONTAKT') })).getByRole('option', {
+			name: 'Nav kontaktsenter',
+		})
 	).toBeInTheDocument();
 	expect(list.queryByRole('option', { name: 'Annet kontaktsenter' })).not.toBeInTheDocument();
 
