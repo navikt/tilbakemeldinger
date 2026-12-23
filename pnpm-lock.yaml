@@ -189,7 +189,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: 2.1.11
-        version: 2.1.11(hono@4.13.20)
+        version: 2.1.11(hono@4.13.26)
       '@itsy/corgi':
         specifier: 1.5.0
         version: 1.5.0
@@ -227,11 +227,11 @@ importers:
         specifier: 6.4.0
         version: 6.4.0
       hono:
-        specifier: 4.13.20
-        version: 4.13.20
+        specifier: 4.13.26
+        version: 4.13.26
       hono-rate-limiter:
         specifier: 0.5.4
-        version: 0.5.4(hono@4.13.20)
+        version: 0.5.4(hono@4.13.26)
       ip-address:
         specifier: 10.7.6
         version: 10.7.6
@@ -265,7 +265,7 @@ importers:
     devDependencies:
       '@hono/vite-dev-server':
         specifier: 0.26.1
-        version: 0.26.1(hono@4.13.20)
+        version: 0.26.1(hono@4.13.26)
       '@navikt/browserslist-config-public':
         specifier: ^1.0.1
         version: 1.0.1
@@ -1690,8 +1690,8 @@ packages:
     peerDependencies:
       hono: ^4.10.8
 
-  hono@4.13.20:
-    resolution: {integrity: sha512-xo6gecEJQ+CjTtOUUbcLHE8CdRKMeF4qITe+DT+OhFnSUmZR/ZBa9XavAfiGh4HlukmlaHFdaK4dz5tkTYFNmA==}
+  hono@4.13.26:
+    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
     engines: {node: '>=16.9.0'}
 
   html-dom-parser@5.1.4:
@@ -2722,14 +2722,14 @@ snapshots:
       base64-arraybuffer: 1.0.2
       mitt: 3.0.1
 
-  '@hono/node-server@2.1.11(hono@4.13.20)':
+  '@hono/node-server@2.1.11(hono@4.13.26)':
     dependencies:
-      hono: 4.13.20
+      hono: 4.13.26
 
-  '@hono/vite-dev-server@0.26.1(hono@4.13.20)':
+  '@hono/vite-dev-server@0.26.1(hono@4.13.26)':
     dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.20)
-      hono: 4.13.20
+      '@hono/node-server': 2.1.11(hono@4.13.26)
+      hono: 4.13.26
       minimatch: 11.0.9
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
@@ -3552,11 +3552,11 @@ snapshots:
 
   help-me@5.0.0: {}
 
-  hono-rate-limiter@0.5.4(hono@4.13.20):
+  hono-rate-limiter@0.5.4(hono@4.13.26):
     dependencies:
-      hono: 4.13.20
+      hono: 4.13.26
 
-  hono@4.13.20: {}
+  hono@4.13.26: {}
 
   html-dom-parser@5.1.4:
     dependencies:

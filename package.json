@@ -41,7 +41,7 @@
 		"@navikt/navno-logger": "1.2.1",
 		"@prometheus-io/client": "0.16.1",
 		"csp-header": "6.4.0",
-		"hono": "4.13.20",
+		"hono": "4.13.26",
 		"hono-rate-limiter": "0.5.4",
 		"ip-address": "10.7.6",
 		"jose": "6.2.18",
