@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useIntl } from 'react-intl';
 import type { UseFormReturn, FieldValues } from 'react-hook-form';
 
@@ -9,10 +9,12 @@ export const useRevalidateOnLocaleChange = <T extends FieldValues>({
 	formState: { isSubmitted },
 }: UseFormReturn<T>) => {
 	const { locale } = useIntl();
+	const previousLocale = useRef(locale);
 
 	useEffect(() => {
+		if (previousLocale.current === locale) return;
+		previousLocale.current = locale;
+
 		if (isSubmitted) void trigger();
-		// Only a language switch should revalidate
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [locale]);
+	}, [locale, isSubmitted, trigger]);
 };
